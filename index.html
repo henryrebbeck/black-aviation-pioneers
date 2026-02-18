@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pioneering Black Aviators & Astronauts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .pioneers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .pioneer-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pioneer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .pioneer-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .pioneer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center top;
+            background: #f5f5f5;
+        }
+
+        .pioneer-image.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            font-weight: bold;
+        }
+
+        .pioneer-content {
+            padding: 25px;
+        }
+
+        .pioneer-content h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .pioneer-content .subtitle {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .pioneer-content .brief {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .research-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+            font-weight: bold;
+        }
+
+        .research-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .research-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .research-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .research-section p, .research-section ul {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .research-section ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .research-section li {
+            margin-bottom: 8px;
+        }
+
+        .sources {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .sources h3 {
+            color: #2c5aa0;
+            margin-bottom: 15px;
+        }
+
+        .sources a {
+            color: #667eea;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .sources a:hover {
+            text-decoration: underline;
+        }
+
+        .instructions {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .instructions h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .instructions ul {
+            margin-left: 25px;
+        }
+
+        .instructions li {
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .pioneers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✈️ Pioneering Black Aviators & Astronauts 🚀</h1>
+            <p>Breaking Barriers in the Skies and Beyond</p>
+        </header>
+
+        <div class="instructions">
+            <h2>Research Assignment Instructions</h2>
+            <p><strong>You and your partner will research a pioneering black aviator or astronaut from the list below.</strong></p>
+            <p style="margin-top: 15px;"><strong>Use three or more sources to address the following prompts:</strong></p>
+            <ul>
+                <li>Who is your pioneer aviator?</li>
+                <li>What is your aviator known for? What are their achievements?</li>
+                <li>Briefly summarize their background. What inspired their interest in aviation?</li>
+                <li>What obstacles did they face in achieving their goals? Briefly explain how they overcome these obstacles.</li>
+                <li>What lessons can others learn from their struggles?</li>
+                <li>Offer two or more reasons why their legacy is important.</li>
+                <li>Cite your sources.</li>
+            </ul>
+            <p style="margin-top: 15px;"><strong>Be prepared to share your responses with your peers.</strong></p>
+        </div>
+
+        <div class="pioneers-grid">
+            <!-- Bessie Coleman -->
+            <div class="pioneer-card" onclick="openModal('bessie')">
+                <div class="pioneer-image"><img src="images/bessie-coleman.jpg" alt="Bessie Coleman" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='BC';"></div>
+                <div class="pioneer-content">
+                    <h2>Bessie Coleman</h2>
+                    <p class="subtitle">First African American Woman Pilot</p>
+                    <p class="brief">The first African American and Native American woman to hold a pilot's license, earning it in France in 1921.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('bessie')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Eugene Jacques Bullard -->
+            <div class="pioneer-card" onclick="openModal('bullard')">
+                <div class="pioneer-image"><img src="images/eugene-bullard.jpg" alt="Eugene Jacques Bullard" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='EB';"></div>
+                <div class="pioneer-content">
+                    <h2>Eugene Jacques Bullard</h2>
+                    <p class="subtitle">First African American Fighter Pilot</p>
+                    <p class="brief">The first African American military pilot, who flew combat missions for France during World War I.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('bullard')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- James Banning -->
+            <div class="pioneer-card" onclick="openModal('banning')">
+                <div class="pioneer-image"><img src="images/james-banning.jpg" alt="James Banning" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='JB';"></div>
+                <div class="pioneer-content">
+                    <h2>James Banning</h2>
+                    <p class="subtitle">First African American Transcontinental Pilot</p>
+                    <p class="brief">First African American pilot to complete a transcontinental flight across the United States in 1932.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('banning')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Cornelius Coffey -->
+            <div class="pioneer-card" onclick="openModal('coffey')">
+                <div class="pioneer-image"><img src="images/cornelius-coffey.jpg" alt="Cornelius Coffey" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='CC';"></div>
+                <div class="pioneer-content">
+                    <h2>Cornelius Coffey</h2>
+                    <p class="subtitle">Aviation Educator & Innovator</p>
+                    <p class="brief">First African American to hold both a pilot's and mechanic's license, and founded a flight school.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('coffey')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Willa Brown -->
+            <div class="pioneer-card" onclick="openModal('brown')">
+                <div class="pioneer-image"><img src="images/willa-brown.jpg" alt="Willa Brown" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='WB';"></div>
+                <div class="pioneer-content">
+                    <h2>Willa Brown</h2>
+                    <p class="subtitle">Aviation Pioneer & Educator</p>
+                    <p class="brief">First African American woman to earn a commercial pilot's license in the United States and trained Tuskegee Airmen.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('brown')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Tuskegee Airmen -->
+            <div class="pioneer-card" onclick="openModal('tuskegee')">
+                <div class="pioneer-image"><img src="images/tuskegee-airmen.jpg" alt="Tuskegee Airmen" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='TA';"></div>
+                <div class="pioneer-content">
+                    <h2>The Tuskegee Airmen</h2>
+                    <p class="subtitle">WWII Fighter & Bomber Pilots</p>
+                    <p class="brief">First African American military aviators in the U.S. Armed Forces, who served with distinction during World War II.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('tuskegee')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Robert Lawrence -->
+            <div class="pioneer-card" onclick="openModal('lawrence')">
+                <div class="pioneer-image"><img src="images/robert-lawrence.jpg" alt="Robert Lawrence" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='RL';"></div>
+                <div class="pioneer-content">
+                    <h2>Robert Lawrence</h2>
+                    <p class="subtitle">First African American Astronaut</p>
+                    <p class="brief">First African American astronaut selected for a space program, chosen for the Manned Orbiting Laboratory in 1967.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('lawrence')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Guy Bluford -->
+            <div class="pioneer-card" onclick="openModal('bluford')">
+                <div class="pioneer-image"><img src="images/guy-bluford.jpg" alt="Guy Bluford" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='GB';"></div>
+                <div class="pioneer-content">
+                    <h2>Guy Bluford</h2>
+                    <p class="subtitle">First African American in Space</p>
+                    <p class="brief">First African American to travel to space aboard the Space Shuttle Challenger in 1983.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('bluford')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Mae Jemison -->
+            <div class="pioneer-card" onclick="openModal('jemison')">
+                <div class="pioneer-image"><img src="images/mae-jemison.jpg" alt="Mae Jemison" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='MJ';"></div>
+                <div class="pioneer-content">
+                    <h2>Mae Jemison</h2>
+                    <p class="subtitle">First African American Woman in Space</p>
+                    <p class="brief">First African American woman to travel to space aboard the Space Shuttle Endeavour in 1992.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('jemison')">View Research Guide</a>
+                </div>
+            </div>
+
+            <!-- Emory Malick -->
+            <div class="pioneer-card" onclick="openModal('malick')">
+                <div class="pioneer-image"><img src="images/emory-malick.jpg" alt="Emory Malick" onerror="this.parentElement.classList.add('placeholder'); this.parentElement.innerHTML='EM';"></div>
+                <div class="pioneer-content">
+                    <h2>Emory Malick</h2>
+                    <p class="subtitle">Aviation Pioneer & Instructor</p>
+                    <p class="brief">Early African American aviator and flight instructor who trained pilots in the 1930s-1940s.</p>
+                    <a href="#" class="research-btn" onclick="event.stopPropagation(); openModal('malick')">View Research Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for each pioneer -->
+    <div id="bessie" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bessie')">&times;</span>
+            <h1>Bessie Coleman Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Bessie Coleman (1892-1926) was the first African American and Native American woman to hold a pilot's license.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American woman to earn a pilot's license (1921)</li>
+                    <li>First person of African American and Native American descent to hold an international pilot's license</li>
+                    <li>Performed in numerous air shows across the United States</li>
+                    <li>Became a role model for African Americans and women in aviation</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Texas to sharecropper parents, Coleman grew up in poverty. She was inspired by stories of World War I pilots and became determined to fly. After being rejected by American flight schools due to her race and gender, she learned French and traveled to France to earn her license at the Caudron Brothers' School of Aviation.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How She Overcame Them</h3>
+                <ul>
+                    <li><strong>Racial discrimination:</strong> No American flight school would accept her due to her race</li>
+                    <li><strong>Gender discrimination:</strong> Aviation was considered a male-only field</li>
+                    <li><strong>Financial barriers:</strong> She worked multiple jobs and received sponsorship from Black newspapers</li>
+                    <li><strong>Solution:</strong> She learned French, saved money, and traveled to France where she could train</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from Her Struggles</h3>
+                <ul>
+                    <li>Persistence and determination can overcome systemic barriers</li>
+                    <li>Sometimes you must look beyond your immediate environment to achieve your dreams</li>
+                    <li>Breaking barriers requires courage and willingness to be the first</li>
+                    <li>Education and skill development are powerful tools for overcoming discrimination</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why Her Legacy is Important</h3>
+                <ul>
+                    <li><strong>Inspiration for future generations:</strong> She paved the way for African American and women aviators, inspiring countless individuals to pursue careers in aviation</li>
+                    <li><strong>Symbol of perseverance:</strong> Her story demonstrates that determination and courage can break down barriers of race and gender</li>
+                    <li><strong>Cultural impact:</strong> She refused to perform at segregated air shows, using her platform to fight for civil rights</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://www.smithsonianmag.com/history/the-story-of-bessie-coleman-63796542/" target="_blank">Smithsonian Magazine - The Story of Bessie Coleman</a>
+                <a href="https://airandspace.si.edu/explore-and-learn/topics/women-in-aviation/coleman.cfm" target="_blank">Smithsonian National Air and Space Museum - Bessie Coleman</a>
+                <a href="https://www.biography.com/activist/bessie-coleman" target="_blank">Biography.com - Bessie Coleman</a>
+                <a href="https://www.history.com/topics/black-history/bessie-coleman" target="_blank">History.com - Bessie Coleman</a>
+                <a href="https://www.nasa.gov/audience/forstudents/k-4/stories/nasa-knows/who-was-bessie-coleman-k4.html" target="_blank">NASA - Who Was Bessie Coleman?</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="bullard" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bullard')">&times;</span>
+            <h1>Eugene Jacques Bullard Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Eugene Jacques Bullard (1895-1961) was the first African American military pilot, who flew combat missions for France during World War I.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American combat pilot in history</li>
+                    <li>Flew 20 combat missions for France during WWI</li>
+                    <li>Received 15 French military honors including the Croix de Guerre</li>
+                    <li>Served in the French Foreign Legion and French Flying Corps</li>
+                    <li>Worked as a spy for France during WWII</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Georgia, Bullard fled racial violence at age 11 and eventually made his way to France. He was inspired by his father's stories about France being a country without racial prejudice. He joined the French Foreign Legion at the outbreak of WWI and later transferred to the French Flying Corps.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How He Overcame Them</h3>
+                <ul>
+                    <li><strong>Racial violence:</strong> Fled the U.S. after his father was nearly lynched</li>
+                    <li><strong>U.S. military rejection:</strong> The U.S. Army Air Service refused to accept Black pilots</li>
+                    <li><strong>Solution:</strong> He joined the French military, which was more accepting of Black soldiers</li>
+                    <li><strong>Lack of recognition:</strong> His achievements were largely ignored by the U.S. until decades later</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from His Struggles</h3>
+                <ul>
+                    <li>Sometimes you must leave your homeland to find opportunity and respect</li>
+                    <li>Courage and skill transcend racial boundaries</li>
+                    <li>Recognition may come late, but truth and achievement endure</li>
+                    <li>Fighting for a cause greater than yourself brings meaning and honor</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why His Legacy is Important</h3>
+                <ul>
+                    <li><strong>Military pioneer:</strong> Proved that African Americans could excel as combat pilots, paving the way for the Tuskegee Airmen</li>
+                    <li><strong>International hero:</strong> His service to France demonstrated that talent and bravery know no racial boundaries, challenging American segregation policies</li>
+                    <li><strong>Resilience symbol:</strong> Despite facing rejection in his homeland, he achieved greatness abroad and remained proud of his heritage</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://www.smithsonianmag.com/history/the-story-of-eugene-bullard-the-first-african-american-fighter-pilot-180972713/" target="_blank">Smithsonian Magazine - Eugene Bullard</a>
+                <a href="https://airandspace.si.edu/stories/editorial/eugene-bullard-first-african-american-fighter-pilot" target="_blank">Smithsonian National Air and Space Museum - Eugene Bullard</a>
+                <a href="https://www.history.com/news/eugene-bullard-first-black-fighter-pilot" target="_blank">History.com - Eugene Bullard</a>
+                <a href="https://www.biography.com/military-figure/eugene-bullard" target="_blank">Biography.com - Eugene Bullard</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="banning" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('banning')">&times;</span>
+            <h1>James Banning Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>James Herman Banning (1900-1933) was the first African American pilot to complete a transcontinental flight across the United States.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American pilot to earn a U.S. Department of Commerce pilot's license (1926)</li>
+                    <li>Completed the first transcontinental flight by African Americans (1932)</li>
+                    <li>Flew from Los Angeles to New York in 21 days with Thomas Allen</li>
+                    <li>The flight was nicknamed "The Flying Hobos" due to limited funds</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Oklahoma, Banning became fascinated with aviation after seeing his first airplane. He studied electrical engineering at Iowa State University but left to pursue his dream of flying. He was inspired by the freedom and possibilities that aviation represented.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How He Overcame Them</h3>
+                <ul>
+                    <li><strong>Racial discrimination:</strong> Denied entry to flight schools and faced segregation</li>
+                    <li><strong>Financial hardship:</strong> Had very limited funds for his transcontinental flight</li>
+                    <li><strong>Solution:</strong> Found a mechanic willing to teach him, worked odd jobs along the flight route</li>
+                    <li><strong>Limited resources:</strong> Flew in an old plane and relied on community support during the journey</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from His Struggles</h3>
+                <ul>
+                    <li>Great achievements don't always require great resources, just great determination</li>
+                    <li>Community support and collaboration can help overcome individual limitations</li>
+                    <li>Taking risks and pursuing dreams despite obstacles can inspire others</li>
+                    <li>Creativity and resourcefulness can compensate for lack of funding</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why His Legacy is Important</h3>
+                <ul>
+                    <li><strong>Breaking barriers:</strong> Demonstrated that African Americans could achieve extraordinary feats in aviation despite systemic racism</li>
+                    <li><strong>Inspiration for future aviators:</strong> His transcontinental flight inspired other African Americans to pursue aviation careers and showed what was possible with determination</li>
+                    <li><strong>Symbol of perseverance:</strong> Completed a historic flight with minimal resources, proving that passion and skill matter more than wealth</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://airandspace.si.edu/stories/editorial/james-herman-banning-first-african-american-transcontinental-pilot" target="_blank">Smithsonian National Air and Space Museum - James Banning</a>
+                <a href="https://www.blackpast.org/african-american-history/banning-james-herman-1900-1933/" target="_blank">BlackPast.org - James Herman Banning</a>
+                <a href="https://www.history.com/news/first-black-transcontinental-flight-james-banning" target="_blank">History.com - James Banning's Historic Flight</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="coffey" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('coffey')">&times;</span>
+            <h1>Cornelius Coffey Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Cornelius Robinson Coffey (1903-1994) was the first African American to hold both a pilot's license and an aircraft mechanic's license.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American to hold both pilot and mechanic licenses</li>
+                    <li>Co-founded the Coffey School of Aeronautics in Chicago (1939)</li>
+                    <li>Trained pilots for the Civilian Pilot Training Program</li>
+                    <li>Helped train future Tuskegee Airmen</li>
+                    <li>Inducted into the International Aerospace Hall of Fame</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Arkansas, Coffey moved to Chicago where he became fascinated with automobiles and aviation. He studied automotive engineering and worked as a mechanic before pursuing his passion for flying. He was inspired by the technical aspects of flight and wanted to share his knowledge with others.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How He Overcame Them</h3>
+                <ul>
+                    <li><strong>Educational barriers:</strong> Limited access to aviation training for African Americans</li>
+                    <li><strong>Certification challenges:</strong> Difficult to obtain both pilot and mechanic licenses due to discrimination</li>
+                    <li><strong>Solution:</strong> Pursued education persistently and partnered with others to create opportunities</li>
+                    <li><strong>Funding:</strong> Started his own flight school to provide training opportunities for African Americans</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from His Struggles</h3>
+                <ul>
+                    <li>Technical expertise and education are powerful tools for breaking barriers</li>
+                    <li>Creating institutions and opportunities for others multiplies your impact</li>
+                    <li>Combining multiple skills makes you more valuable and harder to exclude</li>
+                    <li>Teaching and mentoring extends your legacy beyond personal achievements</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why His Legacy is Important</h3>
+                <ul>
+                    <li><strong>Education pioneer:</strong> Created opportunities for African Americans to learn aviation when mainstream institutions excluded them</li>
+                    <li><strong>Tuskegee connection:</strong> His school trained many pilots who went on to become Tuskegee Airmen, directly contributing to WWII efforts</li>
+                    <li><strong>Technical excellence:</strong> Proved that African Americans could master both the art and science of aviation, challenging stereotypes about Black technical capability</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://airandspace.si.edu/stories/editorial/cornelius-coffey-aviation-pioneer" target="_blank">Smithsonian National Air and Space Museum - Cornelius Coffey</a>
+                <a href="https://www.blackpast.org/african-american-history/coffey-cornelius-robinson-1903-1994/" target="_blank">BlackPast.org - Cornelius Coffey</a>
+                <a href="https://www.chicagotribune.com/news/ct-xpm-1994-03-08-9403080139-story.html" target="_blank">Chicago Tribune - Cornelius Coffey Obituary</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="brown" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('brown')">&times;</span>
+            <h1>Willa Brown Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Willa Beatrice Brown (1906-1992) was the first African American woman to earn a commercial pilot's license in the United States and a pioneering aviation educator.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American woman to earn a commercial pilot's license (1939)</li>
+                    <li>First African American woman to earn a mechanic's license</li>
+                    <li>Co-founded and directed the Coffey School of Aeronautics</li>
+                    <li>Trained pilots for the Civilian Pilot Training Program</li>
+                    <li>Helped train Tuskegee Airmen</li>
+                    <li>First African American officer in the Civil Air Patrol</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Kentucky, Brown earned a bachelor's degree and worked as a teacher before discovering aviation. She was inspired by meeting other Black aviators in Chicago and became determined to break barriers for African American women in aviation. She married Cornelius Coffey and together they built a legacy in aviation education.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How She Overcame Them</h3>
+                <ul>
+                    <li><strong>Double discrimination:</strong> Faced barriers due to both race and gender</li>
+                    <li><strong>Limited opportunities:</strong> Few training programs accepted African American women</li>
+                    <li><strong>Solution:</strong> Created her own opportunities by co-founding a flight school</li>
+                    <li><strong>Advocacy:</strong> Lobbied Congress to allow African Americans in the Army Air Corps</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from Her Struggles</h3>
+                <ul>
+                    <li>When doors are closed, build your own doors</li>
+                    <li>Education and credentials are powerful tools for overcoming discrimination</li>
+                    <li>Advocacy and political action can create systemic change</li>
+                    <li>Combining personal achievement with helping others creates lasting impact</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why Her Legacy is Important</h3>
+                <ul>
+                    <li><strong>Dual pioneer:</strong> Broke barriers for both African Americans and women in aviation, inspiring multiple marginalized groups</li>
+                    <li><strong>Systemic change:</strong> Her advocacy helped integrate the military and create opportunities for thousands of Black pilots</li>
+                    <li><strong>Educational impact:</strong> Trained hundreds of pilots, including many who became Tuskegee Airmen, directly contributing to WWII victory</li>
+                    <li><strong>Role model:</strong> Demonstrated that African American women could excel in technical fields traditionally dominated by white men</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://airandspace.si.edu/stories/editorial/willa-brown-aviation-pioneer" target="_blank">Smithsonian National Air and Space Museum - Willa Brown</a>
+                <a href="https://www.blackpast.org/african-american-history/brown-willa-beatrice-1906-1992/" target="_blank">BlackPast.org - Willa Brown</a>
+                <a href="https://www.womenshistory.org/education-resources/biographies/willa-brown" target="_blank">National Women's History Museum - Willa Brown</a>
+                <a href="https://www.biography.com/activist/willa-brown" target="_blank">Biography.com - Willa Brown</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="tuskegee" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tuskegee')">&times;</span>
+            <h1>The Tuskegee Airmen Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who are your pioneer aviators?</h3>
+                <p>The Tuskegee Airmen were the first African American military aviators in the U.S. Armed Forces. They included pilots, navigators, bombardiers, maintenance and support staff, instructors, and all personnel who trained at Tuskegee Army Air Field in Alabama during World War II.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What are they known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American military pilots in U.S. history</li>
+                    <li>Flew over 15,000 combat sorties during WWII</li>
+                    <li>Earned over 150 Distinguished Flying Crosses</li>
+                    <li>Never lost a bomber they were escorting to enemy fighters</li>
+                    <li>Destroyed over 260 enemy aircraft</li>
+                    <li>Received the Congressional Gold Medal in 2007</li>
+                    <li>Helped integrate the U.S. military</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>The Tuskegee Airmen program began in 1941 as a result of pressure from civil rights organizations and Black newspapers. Young African American men from across the country volunteered, inspired by patriotism and the desire to prove that Black pilots could serve with distinction. They trained at Tuskegee Institute in Alabama under segregated conditions.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How They Overcame Them</h3>
+                <ul>
+                    <li><strong>Military segregation:</strong> Trained in separate, inferior facilities</li>
+                    <li><strong>Racist assumptions:</strong> Many believed African Americans lacked the intelligence and courage to fly</li>
+                    <li><strong>Limited opportunities:</strong> Initially given outdated equipment and restricted missions</li>
+                    <li><strong>Solution:</strong> Proved their excellence through superior performance and combat records</li>
+                    <li><strong>Discrimination at home:</strong> Faced racism even while serving their country</li>
+                    <li><strong>Response:</strong> Maintained professionalism and dignity, letting their achievements speak</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from Their Struggles</h3>
+                <ul>
+                    <li>Excellence is the best response to discrimination</li>
+                    <li>Collective action and solidarity can overcome systemic barriers</li>
+                    <li>Serving with honor despite injustice demonstrates true character</li>
+                    <li>Breaking barriers requires both individual courage and institutional support</li>
+                    <li>Success in the face of adversity can change minds and policies</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why Their Legacy is Important</h3>
+                <ul>
+                    <li><strong>Military integration:</strong> Their outstanding service provided irrefutable evidence for President Truman's 1948 order to integrate the armed forces</li>
+                    <li><strong>Civil Rights movement:</strong> Their achievements became a powerful argument against segregation and discrimination in all areas of American life</li>
+                    <li><strong>Inspiration:</strong> Proved that African Americans could excel in any field given equal opportunity, inspiring generations of Black Americans in aviation, military service, and beyond</li>
+                    <li><strong>National heroes:</strong> Their combat record and professionalism earned respect from former skeptics and enemies alike, changing perceptions about race and capability</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://www.tuskegee.edu/about-us/centers-of-excellence/tuskegee-airmen-national-historic-site" target="_blank">Tuskegee University - Tuskegee Airmen</a>
+                <a href="https://www.history.com/topics/world-war-ii/tuskegee-airmen" target="_blank">History.com - Tuskegee Airmen</a>
+                <a href="https://airandspace.si.edu/explore-and-learn/topics/blackwings/tuskegee.cfm" target="_blank">Smithsonian National Air and Space Museum - Tuskegee Airmen</a>
+                <a href="https://www.nationalww2museum.org/war/articles/tuskegee-airmen" target="_blank">National WWII Museum - Tuskegee Airmen</a>
+                <a href="https://www.archives.gov/research/african-americans/ww2/tuskegee-airmen" target="_blank">National Archives - Tuskegee Airmen</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="lawrence" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('lawrence')">&times;</span>
+            <h1>Robert Lawrence Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Major Robert Henry Lawrence Jr. (1935-1967) was the first African American astronaut selected for a space program.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American selected as an astronaut (1967)</li>
+                    <li>Selected for the Manned Orbiting Laboratory (MOL) program</li>
+                    <li>Earned a PhD in physical chemistry at age 24</li>
+                    <li>Accomplished Air Force pilot and test pilot</li>
+                    <li>Flew over 2,500 flight hours</li>
+                    <li>Posthumously inducted into the International Space Hall of Fame (1997)</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Chicago, Lawrence was a brilliant student who excelled in chemistry and earned his PhD from Ohio State University at just 24 years old. He joined the Air Force and became a test pilot, inspired by the space race and the opportunity to contribute to scientific advancement. He was selected for the MOL program, a classified military space program.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How He Overcame Them</h3>
+                <ul>
+                    <li><strong>Racial barriers:</strong> Limited opportunities for African Americans in aerospace</li>
+                    <li><strong>High standards:</strong> Had to exceed expectations to be considered for astronaut program</li>
+                    <li><strong>Solution:</strong> Pursued exceptional education and demonstrated superior skills</li>
+                    <li><strong>Classified program:</strong> His achievement wasn't publicly recognized during his lifetime</li>
+                    <li><strong>Tragic end:</strong> Died in a training accident at age 32 before flying in space</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from His Struggles</h3>
+                <ul>
+                    <li>Excellence and education can open doors previously closed</li>
+                    <li>Breaking barriers often requires exceeding, not just meeting, standards</li>
+                    <li>Recognition may come late, but achievements remain significant</li>
+                    <li>Pursuing dreams involves risk, but the attempt itself has value</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why His Legacy is Important</h3>
+                <ul>
+                    <li><strong>First in space program:</strong> Broke the color barrier in astronaut selection, paving the way for future African American astronauts like Guy Bluford and Mae Jemison</li>
+                    <li><strong>Academic excellence:</strong> Demonstrated that African Americans could achieve at the highest levels of scientific and technical fields</li>
+                    <li><strong>Unsung hero:</strong> His story reminds us that many pioneers' contributions were overlooked or classified, highlighting the importance of recognizing all who broke barriers</li>
+                    <li><strong>Inspiration:</strong> Though he never flew in space, his selection and qualifications inspired others to pursue careers in aerospace</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://www.nasa.gov/feature/robert-h-lawrence-jr-first-african-american-astronaut" target="_blank">NASA - Robert H. Lawrence Jr.</a>
+                <a href="https://airandspace.si.edu/stories/editorial/robert-lawrence-first-african-american-astronaut" target="_blank">Smithsonian National Air and Space Museum - Robert Lawrence</a>
+                <a href="https://www.history.com/news/first-black-astronaut-robert-lawrence" target="_blank">History.com - Robert Lawrence</a>
+                <a href="https://www.blackpast.org/african-american-history/lawrence-robert-henry-jr-1935-1967/" target="_blank">BlackPast.org - Robert Lawrence</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="bluford" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bluford')">&times;</span>
+            <h1>Guy Bluford Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Guion Stewart "Guy" Bluford Jr. (born 1942) was the first African American to travel to space.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American in space (August 30, 1983)</li>
+                    <li>Flew on four Space Shuttle missions (STS-8, STS-61-A, STS-39, STS-53)</li>
+                    <li>Logged over 688 hours in space</li>
+                    <li>Combat pilot in Vietnam with 144 missions</li>
+                    <li>Earned a PhD in Aerospace Engineering</li>
+                    <li>Inducted into the International Space Hall of Fame</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Philadelphia, Bluford was inspired by his father, a mechanical engineer, and his love of science and mathematics. He attended Penn State on an ROTC scholarship, became an Air Force pilot, and flew combat missions in Vietnam. He earned a PhD in aerospace engineering and was selected for NASA's astronaut program in 1978.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How He Overcame Them</h3>
+                <ul>
+                    <li><strong>Racial barriers:</strong> Limited representation of African Americans in aerospace</li>
+                    <li><strong>High competition:</strong> Astronaut selection is extremely competitive</li>
+                    <li><strong>Solution:</strong> Pursued advanced education and demonstrated exceptional skills as a pilot and engineer</li>
+                    <li><strong>Media pressure:</strong> Faced intense scrutiny as the first African American in space</li>
+                    <li><strong>Response:</strong> Remained focused on his mission and let his professionalism speak</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from His Struggles</h3>
+                <ul>
+                    <li>Preparation and education are essential for achieving extraordinary goals</li>
+                    <li>Being "first" comes with pressure, but focus on the work matters most</li>
+                    <li>Excellence and professionalism transcend racial boundaries</li>
+                    <li>Persistence through military service and education can lead to historic achievements</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why His Legacy is Important</h3>
+                <ul>
+                    <li><strong>Space barrier broken:</strong> His flight proved that space exploration was for all Americans regardless of race, inspiring countless young people of color to pursue STEM careers</li>
+                    <li><strong>Role model:</strong> Demonstrated that African Americans could achieve at the highest levels of science and technology</li>
+                    <li><strong>Continued excellence:</strong> Flew three more missions, proving his first flight wasn't a token gesture but the beginning of a distinguished career</li>
+                    <li><strong>STEM inspiration:</strong> His achievement encouraged greater diversity in science, technology, engineering, and mathematics fields</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://www.nasa.gov/sites/default/files/atoms/files/bluford_guion.pdf" target="_blank">NASA - Guion Bluford Biography</a>
+                <a href="https://airandspace.si.edu/stories/editorial/guion-bluford-first-african-american-space" target="_blank">Smithsonian National Air and Space Museum - Guy Bluford</a>
+                <a href="https://www.history.com/this-day-in-history/guion-bluford-becomes-first-african-american-in-space" target="_blank">History.com - Guy Bluford</a>
+                <a href="https://www.biography.com/astronaut/guion-bluford" target="_blank">Biography.com - Guy Bluford</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="jemison" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('jemison')">&times;</span>
+            <h1>Mae Jemison Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Dr. Mae Carol Jemison (born 1956) was the first African American woman to travel to space.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>First African American woman in space (September 12, 1992)</li>
+                    <li>Flew on Space Shuttle Endeavour mission STS-47</li>
+                    <li>Medical doctor and engineer</li>
+                    <li>Served in the Peace Corps in West Africa</li>
+                    <li>Founded The Jemison Group technology company</li>
+                    <li>First real astronaut to appear on Star Trek</li>
+                    <li>Inducted into National Women's Hall of Fame</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Born in Alabama and raised in Chicago, Jemison was inspired by the Apollo missions and the character Uhura from Star Trek. She earned degrees in chemical engineering and African American studies from Stanford, then attended Cornell Medical School. She was inspired by the idea that space exploration should include everyone and wanted to be a role model for young women of color.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How She Overcame Them</h3>
+                <ul>
+                    <li><strong>Double barrier:</strong> Faced discrimination as both African American and female</li>
+                    <li><strong>Limited representation:</strong> Few role models who looked like her in space program</li>
+                    <li><strong>Solution:</strong> Pursued multiple advanced degrees and diverse experiences</li>
+                    <li><strong>Skepticism:</strong> Some questioned whether she was qualified or a diversity hire</li>
+                    <li><strong>Response:</strong> Let her extensive qualifications and performance speak for themselves</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from Their Struggles</h3>
+                <ul>
+                    <li>Pursue diverse interests and skills to create unique opportunities</li>
+                    <li>Representation matters - be the role model you wished you had</li>
+                    <li>Service to others (Peace Corps) and personal achievement can coexist</li>
+                    <li>Don't let others' limited vision constrain your dreams</li>
+                    <li>Use your platform to inspire and create opportunities for others</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why Her Legacy is Important</h3>
+                <ul>
+                    <li><strong>Dual barrier breaker:</strong> Opened space exploration to African American women, proving that space is for everyone regardless of race or gender</li>
+                    <li><strong>STEM advocate:</strong> Founded programs to encourage young people, especially girls and minorities, to pursue science and technology careers</li>
+                    <li><strong>Renaissance woman:</strong> Her diverse accomplishments (doctor, engineer, astronaut, entrepreneur, educator) demonstrate that you don't have to choose one path</li>
+                    <li><strong>Cultural impact:</strong> Became a powerful symbol of possibility for young women of color worldwide, showing that no dream is too big</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <a href="https://www.nasa.gov/sites/default/files/atoms/files/jemison_mae.pdf" target="_blank">NASA - Mae Jemison Biography</a>
+                <a href="https://airandspace.si.edu/stories/editorial/mae-jemison-first-african-american-woman-space" target="_blank">Smithsonian National Air and Space Museum - Mae Jemison</a>
+                <a href="https://www.biography.com/astronaut/mae-c-jemison" target="_blank">Biography.com - Mae Jemison</a>
+                <a href="https://www.womenshistory.org/education-resources/biographies/mae-jemison" target="_blank">National Women's History Museum - Mae Jemison</a>
+                <a href="https://www.history.com/topics/black-history/mae-c-jemison" target="_blank">History.com - Mae Jemison</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="malick" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('malick')">&times;</span>
+            <h1>Emory Malick Research Guide</h1>
+            
+            <div class="research-section">
+                <h3>📋 Who is your pioneer aviator?</h3>
+                <p>Emory Malick (1881-1958) was an early African American aviation pioneer and flight instructor who trained pilots during the 1930s and 1940s.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🏆 What is your aviator known for? What are their achievements?</h3>
+                <ul>
+                    <li>Early African American aviator and flight instructor</li>
+                    <li>Trained numerous Black pilots in the pre-WWII era</li>
+                    <li>Operated flight schools and aviation programs</li>
+                    <li>Helped establish aviation opportunities for African Americans</li>
+                    <li>Contributed to the foundation that led to the Tuskegee Airmen program</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>👤 Background & Inspiration</h3>
+                <p>Malick was inspired by the early days of aviation and recognized the importance of African Americans participating in this emerging field. He dedicated himself to teaching and creating opportunities for Black aviators at a time when such opportunities were extremely rare.</p>
+            </div>
+
+            <div class="research-section">
+                <h3>🚧 Obstacles & How He Overcame Them</h3>
+                <ul>
+                    <li><strong>Segregation:</strong> Operated during peak Jim Crow era with severe restrictions</li>
+                    <li><strong>Limited resources:</strong> Difficulty obtaining aircraft and facilities</li>
+                    <li><strong>Solution:</strong> Created independent training programs for African Americans</li>
+                    <li><strong>Lack of recognition:</strong> His contributions were often overlooked in mainstream history</li>
+                    <li><strong>Systemic barriers:</strong> Faced constant discrimination in aviation industry</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>💡 Lessons from His Struggles</h3>
+                <ul>
+                    <li>Teaching and mentoring can have lasting impact across generations</li>
+                    <li>Creating infrastructure and institutions is as important as individual achievement</li>
+                    <li>Quiet persistence and dedication can lay groundwork for future breakthroughs</li>
+                    <li>Not all pioneers receive immediate recognition, but their work matters</li>
+                </ul>
+            </div>
+
+            <div class="research-section">
+                <h3>🌟 Why His Legacy is Important</h3>
+                <ul>
+                    <li><strong>Foundation builder:</strong> His training programs helped create the pool of skilled Black aviators that made programs like Tuskegee possible</li>
+                    <li><strong>Educator's impact:</strong> By training others, he multiplied his impact far beyond what he could achieve alone, creating a ripple effect through generations</li>
+                    <li><strong>Unsung hero:</strong> Represents the many pioneers whose contributions were essential but often overlooked, reminding us to recognize all who paved the way</li>
+                </ul>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Recommended Sources to Cite</h3>
+                <p><em>Note: Emory Malick's historical record is less documented than other pioneers. Students should conduct additional research using:</em></p>
+                <a href="https://www.blackpast.org" target="_blank">BlackPast.org - African American Aviation History</a>
+                <a href="https://airandspace.si.edu/explore-and-learn/topics/blackwings/" target="_blank">Smithsonian - Black Wings: African American Pioneer Aviators</a>
+                <a href="https://www.archives.gov/research/african-americans" target="_blank">National Archives - African American History</a>
+                <p style="margin-top: 10px;"><em>Consider searching local historical societies, aviation museums, and academic databases for more specific information about early Black aviation instructors.</em></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modals = document.getElementsByClassName('modal');
+                for (let modal of modals) {
+                    modal.style.display = "none";
+                }
+                document.body.style.overflow = "auto";
+            }
+        });
+    </script>
+</body>
+</html>
